@@ -1,0 +1,19 @@
+{
+  "name": "crawfordnotify",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Centralized, verified school notification system for Crawford University",
+  "workspaces": ["shared", "server", "client"],
+  "scripts": {
+    "build:shared": "npm run build -w @crawfordnotify/shared",
+    "predev": "npm run build:shared",
+    "dev": "concurrently -n shared,server,client -c blue,green,magenta \"npm:dev -w @crawfordnotify/shared\" \"npm:dev -w @crawfordnotify/server\" \"npm:dev -w @crawfordnotify/client\"",
+    "dev:server": "npm run build:shared && npm run dev -w @crawfordnotify/server",
+    "dev:client": "npm run build:shared && npm run dev -w @crawfordnotify/client",
+    "seed": "npm run build:shared && npm run seed -w @crawfordnotify/server",
+    "build": "npm run build:shared && npm run build -w @crawfordnotify/server && npm run build -w @crawfordnotify/client"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

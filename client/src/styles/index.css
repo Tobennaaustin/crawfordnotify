@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface: #f6f7f4;
+  --sunken: #eef0ea;
+  --card: #ffffff;
+  --ink: #0f1a17;
+  --muted: #5b6b63;
+  --line: #e4e8e1;
+}
+
+.dark {
+  --surface: #0c1512;
+  --sunken: #0a110e;
+  --card: #13201b;
+  --ink: #eaf1ec;
+  --muted: #93a69b;
+  --line: #1e2d27;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-surface text-ink font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  *:focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2;
+    --tw-ring-offset-color: var(--surface);
+  }
+}
+
+@layer components {
+  .glass {
+    background-color: color-mix(in srgb, var(--card) 78%, transparent);
+    @apply backdrop-blur-xl;
+  }
+  .hairline {
+    @apply border border-line;
+  }
+}
+
+/* Native-app feel: respect the device safe areas for the bottom nav. */
+.safe-bottom {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px));
+}
+.safe-top {
+  padding-top: calc(env(safe-area-inset-top, 0px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Slim, unobtrusive scrollbars to keep the Notion-like calm. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 999px;
+  border: 3px solid var(--surface);
+}
